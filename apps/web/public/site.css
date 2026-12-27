@@ -952,3 +952,191 @@ footer .brand {
       top 0.22s;
   }
 }
+
+/* A printed dot field behind the product illustration. */
+.print-scene {
+  position: relative;
+  display: block;
+  margin-top: clamp(32px, 3.4vw, 66px);
+  height: clamp(230px, 29vw, 565px);
+  isolation: isolate;
+  background: var(--paper-hero);
+  color: #fff9f2;
+  overflow: hidden;
+}
+.print-scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.print-scene:after {
+  background: url("./illustration.webp") center bottom/auto 100% no-repeat;
+  transform-origin: center 70%;
+}
+.print-scene > span {
+  position: absolute;
+  top: 13%;
+  left: 76%;
+  background: #1c191f;
+  color: #fff8ee;
+  font:
+    500 clamp(13px, 1.16vw, 20px)/1.28 "DM Sans",
+    sans-serif;
+  text-align: left;
+  padding: 12px 18px;
+  border-radius: 9px;
+  z-index: 2;
+  letter-spacing: -0.02em;
+}
+.print-scene strong {
+  display: block;
+  color: #efff68;
+  font-weight: 600;
+}
+.print-scene > span:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -2em;
+  transform: translate(-50%, -50%);
+  background: #efff53;
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.65em var(--paper-hero);
+}
+@media (max-width: 800px) {
+  .print-scene {
+    height: clamp(193px, 55vw, 340px);
+    margin-top: 60px;
+    overflow: visible;
+  }
+  .print-scene > span {
+    top: -38px;
+    left: auto;
+    right: 5%;
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+  .print-scene > span:before {
+    left: -1.35em;
+    width: 0.85em;
+    height: 0.85em;
+    box-shadow: 0 0 0 0.36em var(--paper-hero);
+  }
+  .print-scene:after {
+    background-size: auto 100%;
+    background-position: center bottom;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .print-scene:after,
+  .print-scene > span {
+    transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.24, 1);
+  }
+  .print-scene:is(:hover, :focus-visible):after {
+    transform: scale(1.018);
+  }
+  .print-scene:is(:hover, :focus-visible) > span {
+    transform: translateY(-4px);
+  }
+  .print-scene > span:before {
+    animation: beacon 2.6s ease-in-out infinite;
+  }
+  @keyframes beacon {
+    50% {
+      transform: translate(-50%, -50%) scale(0.76);
+    }
+  }
+}
+
+:root {
+  --paper-hero: #b8d6ff;
+}
+header,
+.hero {
+  background: var(--paper-hero);
+}
+header {
+  padding-top: 24px;
+}
+header nav.wrap {
+  background: #1c191f;
+  color: #fff7ef;
+  border-radius: 10px;
+  height: 62px;
+  padding-inline: 16px;
+  width: min(800px, 94%);
+}
+header nav .links {
+  color: inherit;
+  position: static;
+  translate: 0;
+  gap: 24px;
+}
+header nav .links a:hover {
+  color: var(--paper-hero);
+}
+header nav .github {
+  background: var(--paper-hero);
+  color: #1c191f;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+header .brand {
+  font-size: 17px;
+}
+header .brand img {
+  width: 26px;
+  height: 26px;
+}
+.hero {
+  padding-bottom: clamp(36px, 4vw, 72px);
+}
+.hero:after {
+  display: none;
+}
+.hero h1,
+h2:not(.destination) {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 450;
+  letter-spacing: -0.06em;
+}
+.hero p {
+  color: #33333b;
+}
+.hero .primary {
+  border-radius: 7px;
+}
+.print-scene {
+  display: block;
+  margin: 0;
+}
+#playground {
+  margin-top: 68px;
+}
+@media (max-width: 800px) {
+  .hero {
+    padding-bottom: 70px;
+  }
+  header {
+    padding-top: 14px;
+  }
+  header nav.wrap {
+    padding-inline: 10px;
+    height: 54px;
+  }
+  .hero h1 {
+    font-size: clamp(35px, 10vw, 65px);
+  }
+  header nav .links {
+    display: none;
+  }
+  header nav .github {
+    padding: 9px;
+  }
+  header nav .github svg {
+    display: none;
+  }
+}
