@@ -23,7 +23,10 @@
     "zip": "turbo run zip",
     "perf": "pnpm --filter @web-inspector/extension perf",
     "screenshots": "pnpm --filter @web-inspector/extension screenshots",
-    "release": "pnpm --filter @web-inspector/extension release"
+    "release": "pnpm --filter @web-inspector/extension release",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:build": "node apps/web/build.mjs",
+    "web:check": "node --check apps/web/public/site.js && node apps/web/build.mjs"
   },
   "devDependencies": {
     "turbo": "^2.11.17"
