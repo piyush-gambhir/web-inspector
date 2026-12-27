@@ -2,237 +2,48 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Web Inspector | See how a page is made</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Web Inspector — Explore the design of any website</title>
     <meta
       name="description"
-      content="Hover to read type, color and spacing. Pin a detail, save it locally, or export a design reference from Chrome."
+      content="Inspect typography, measure spacing and save design references without leaving Chrome. A free, open-source browser extension."
+    />
+    <link rel="icon" href="brands/product.png" />
+    <link
+      rel="preload"
+      as="font"
+      href="sans.woff2"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="site.css" />
     <script defer src="site.js"></script>
   </head>
-  <body id="top" style="--tone: #b7cbff">
+  <body id="top">
     <header>
-      <div class="wrap">
-        <nav aria-label="Main">
-          <a href="#top" class="brand"
-            ><svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-              <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-              <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-              <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-              <circle cx="12" cy="12" r="1" />
-              <path
-                d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"
-              /></svg
-            >Web Inspector</a
-          >
-          <a href="#examples">Examples</a><a href="#setup">Setup</a>
-          <a href="https://github.com/piyush-gambhir/web-inspector#readme"
-            >Docs</a
-          ><a href="https://github.com/piyush-gambhir/web-inspector"
-            >GitHub
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" /></svg
-          ></a>
-        </nav>
-        <div class="pitch">
-          <div>
-            <small
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m18 16 4-4-4-4" />
-                <path d="m6 8-4 4 4 4" />
-                <path d="m14.5 4-5 16" />
-              </svg>
-              Open source</small
-            >
-            <h1>See how a page is made</h1>
-            <p>
-              Hover to read type, color and spacing. Pin a detail, save it
-              locally, or export a design reference from Chrome.
-            </p>
-            <div class="actions">
-              <a class="action" href="#setup"
-                >Get started
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" /></svg
-              ></a>
-              <a href="https://github.com/piyush-gambhir/web-inspector#readme"
-                >Read docs
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M7 7h10v10" />
-                  <path d="M7 17 17 7" /></svg
-              ></a>
-            </div>
-          </div>
-          <div class="art">
-            <img src="preview.png" alt="Web Inspector in Chrome" />
-            <div class="badge">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M20 6 9 17l-5-5" /></svg
-              >Alt + Shift + I
-            </div>
-          </div>
+      <nav class="wrap">
+        <a class="brand" href="#top"
+          ><img
+            class="mark"
+            src="brands/product.png"
+            alt=""
+            width="24"
+            height="24"
+          />
+          Web Inspector</a
+        >
+        <div class="links">
+          <a href="#playground">Playground</a><a href="#features">Features</a
+          ><a href="#install">Installation</a>
         </div>
-      </div>
-    </header>
-    <main class="wrap">
-      <section id="examples">
-        <div>
-          <h2>How it works</h2>
-          <div class="choices" role="group" aria-label="Examples">
-            <button aria-controls="panel-0" aria-pressed="true">Inspect</button
-            ><button aria-controls="panel-1" aria-pressed="false">
-              Summarize</button
-            ><button aria-controls="panel-2" aria-pressed="false">
-              Collect
-            </button>
-          </div>
-        </div>
-        <div aria-live="polite" style="min-width: 0">
-          <div class="example" id="panel-0">
-            <pre><code>Alt + Shift + I</code></pre>
-            <p>
-              Activate the extension on a page and hover over any element. Pin a
-              heading to study the font, weight and tracking.
-            </p>
-          </div>
-          <div class="example" id="panel-1" hidden>
-            <pre><code>Page summary</code></pre>
-            <p>
-              Switch to the page view to compare the palette and type scale used
-              across the entire site.
-            </p>
-          </div>
-          <div class="example" id="panel-2" hidden>
-            <pre><code>Local references</code></pre>
-            <p>
-              Keep the elements you want to revisit in your local collection.
-              Export your findings for a design review.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section id="setup">
-        <div>
-          <h2>Get started</h2>
-          <p>
-            Download the Chrome ZIP from
-            <a
-              href="https://github.com/piyush-gambhir/web-inspector/releases/latest"
-              >Releases
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" /></svg
-            ></a>
-            and unzip it. Open this address, enable Developer mode and choose
-            Load unpacked. Select the extracted folder.
-          </p>
-        </div>
-        <div class="install">
-          <pre><code>chrome://extensions</code></pre>
-          <button class="copy">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-              <path
-                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
-              /></svg
-            ><span aria-live="polite">Copy</span>
-          </button>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <div class="wrap">
-        <a href="#top" class="brand"
-          ><svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-            <circle cx="12" cy="12" r="1" />
-            <path
-              d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"
-            /></svg
-          >Web Inspector</a
-        ><a href="https://github.com/piyush-gambhir/web-inspector#readme"
-          >Documentation</a
-        ><a href="https://github.com/piyush-gambhir/web-inspector/issues"
-          >Issues
+        <a class="github" href="https://github.com/piyush-gambhir/web-inspector"
+          ><img
+            class="mark"
+            src="brands/github.png"
+            alt=""
+            width="24"
+            height="24" />
+          GitHub
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -245,7 +56,543 @@
             <path d="M7 7h10v10" />
             <path d="M7 17 17 7" /></svg
         ></a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <h1>
+          See how it’s
+          <span
+            >built.<i></i><i></i><i></i><i></i
+            ><svg
+              class="pointer"
+              viewBox="0 0 36 39"
+              fill="#2573ff"
+              stroke="#fff"
+              stroke-width="2.3"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 3L32 20L19 22L13 35Z" /></svg
+          ></span>
+        </h1>
+        <p>
+          Inspect fonts, colors and spacing on any site.<br />Free and open
+          source for Chrome.
+        </p>
+        <div class="actions">
+          <a href="#install" class="primary"
+            ><img
+              class="mark"
+              src="brands/chrome.png"
+              alt=""
+              width="24"
+              height="24"
+            />
+            Get for Chrome</a
+          ><a href="#playground"
+            >Try it here
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" /></svg
+          ></a>
+        </div>
       </div>
+      <section
+        id="playground"
+        class="wrap"
+        aria-label="Live inspection playground"
+      >
+        <div class="landscape">
+          <img class="sky" src="highlands.webp" fetchpriority="high" alt="" />
+          <div
+            class="journal"
+            role="group"
+            aria-label="Select an element from this travel journal"
+          >
+            <div class="journal-head">
+              <span
+                ><svg
+                  viewBox="0 0 40 25"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.5"
+                  aria-hidden="true"
+                >
+                  <path d="M2 23 14 3l5 8m-7 12L25 3l13 20M22 23l6-9" /></svg
+                >Fieldwork</span
+              ><span>Travel journal</span>
+            </div>
+            <div class="subject">
+              <div data-tag="div" role="button" tabindex="0" class="where">
+                Scotland
+              </div>
+              <h2 data-tag="h2" role="button" tabindex="0" class="destination">
+                Highlands
+              </h2>
+              <p data-tag="p" role="button" tabindex="0" class="caption">
+                A slow journey through the Isle of Skye.
+              </p>
+              <button data-tag="button" class="explore">
+                Explore story
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </button>
+            </div>
+            <div class="slides" role="group" aria-label="Landscape">
+              <button aria-label="Previous landscape">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg></button
+              ><span><b>01</b> / 03</span
+              ><button aria-label="Next landscape">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+            <div class="bounds" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><span></span>
+            </div>
+          </div>
+          <aside aria-label="Computed styles">
+            <div class="panel-title" aria-live="polite">
+              <span
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                </svg>
+                <strong>h2</strong></span
+              ><span class="status"><i></i> Live CSS</span>
+            </div>
+            <div class="modes" role="group" aria-label="Properties">
+              <button aria-pressed="true">Type</button
+              ><button aria-pressed="false">Layout</button
+              ><button aria-pressed="false">Color</button>
+            </div>
+            <dl aria-live="polite"></dl>
+            <button class="copy">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path
+                  d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                />
+              </svg>
+              <span>Copy CSS</span>
+            </button>
+          </aside>
+        </div>
+        <div class="instruction">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14 4.1 12 6" />
+            <path d="m5.1 8-2.9-.8" />
+            <path d="m6 12-1.9 2" />
+            <path d="M7.2 2.2 8 5.1" />
+            <path
+              d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"
+            />
+          </svg>
+          Select text or the button to inspect it.
+          <span>Use the arrows to change scenes.</span>
+        </div>
+      </section>
+      <section class="features wrap" id="features">
+        <div class="label">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M15 3v18" />
+          </svg>
+          Inside the extension
+        </div>
+        <h2>From one detail to<br />the whole page.</h2>
+        <div class="tour">
+          <div class="chapters">
+            <div>
+              <button aria-expanded="true" aria-controls="detail0">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 4v16" />
+                  <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" />
+                  <path d="M9 20h6" /></svg
+                >Identify the typeface<svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+              </button>
+              <p id="detail0">
+                Pin a heading to see the rendered size, weight and tracking.
+                Read the font file to discover its real name, designer and
+                variable axes.
+              </p>
+            </div>
+            <div>
+              <button aria-expanded="false" aria-controls="detail1">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m18 8 4 4-4 4" />
+                  <path d="M2 12h20" />
+                  <path d="m6 8-4 4 4 4" /></svg
+                >Measure a gap<svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+              </button>
+              <p id="detail1" hidden>
+                Pin an element, hold Alt over its neighbor and click to lock the
+                distance. Hold Shift to measure from the pointer instead.
+              </p>
+            </div>
+            <div>
+              <button aria-expanded="false" aria-controls="detail2">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"
+                  />
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg
+                >Collect a palette<svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+              </button>
+              <p id="detail2" hidden>
+                See colors grouped by similarity across the page. Filter by role
+                to isolate text, backgrounds or borders, then locate every use.
+              </p>
+            </div>
+            <div>
+              <button aria-expanded="false" aria-controls="detail3">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg
+                >Save the assets<svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+              </button>
+              <p id="detail3" hidden>
+                Browse images, SVGs and backgrounds. Select a few to download
+                together, with a manifest of files that couldn’t be included.
+              </p>
+            </div>
+          </div>
+          <button class="zoom" aria-label="Enlarge extension screenshot">
+            <img
+              loading="lazy"
+              src="tour/01-typography.png"
+              width="1280"
+              height="800"
+              alt="Typography panel in Web Inspector"
+            /><span
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 3h6v6" />
+                <path d="m21 3-7 7" />
+                <path d="m3 21 7-7" />
+                <path d="M9 21H3v-6" /></svg
+            ></span>
+          </button>
+        </div>
+      </section>
+      <section class="install wrap" id="install">
+        <div>
+          <div class="label">
+            <img
+              class="mark"
+              src="brands/chrome.png"
+              alt=""
+              width="24"
+              height="24"
+            />
+            Install on desktop
+          </div>
+          <h2>Make it yours.</h2>
+          <p>
+            Web Inspector is free and open source. Install the unpacked Chrome
+            extension from the latest GitHub release.
+          </p>
+          <a
+            href="https://github.com/piyush-gambhir/web-inspector/releases/latest"
+            class="primary"
+            ><img
+              class="mark"
+              src="brands/github.png"
+              alt=""
+              width="24"
+              height="24" />
+            Get the release
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" /></svg
+          ></a>
+        </div>
+        <ol>
+          <li>
+            <strong>Download the Chrome ZIP</strong>
+            <p>
+              Unzip the file into a folder you’ll keep. Leave it there so Chrome
+              can find your extension.
+            </p>
+          </li>
+          <li>
+            <strong>Open the extensions page</strong
+            ><button
+              class="address"
+              aria-label="Copy Chrome extensions address"
+            >
+              <code>chrome://extensions</code
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path
+                  d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                />
+              </svg>
+            </button>
+            <p>Paste the address in Chrome and enable Developer mode.</p>
+          </li>
+          <li>
+            <strong>Choose Load unpacked</strong>
+            <p>
+              Select the extracted folder. Open a website and press
+              <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> to start
+              inspecting.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <div class="privacy wrap">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="16" r="1" />
+          <rect x="3" y="10" width="18" height="12" rx="2" />
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+        </svg>
+        <p>
+          Page analysis and saved references stay on your device. Identifying
+          fonts and fetching files contacts their original host.
+          <a
+            href="https://github.com/piyush-gambhir/web-inspector/blob/main/PRIVACY.md"
+            >Privacy policy
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" /></svg
+          ></a>
+        </p>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"
+        ><img
+          class="mark"
+          src="brands/product.png"
+          alt=""
+          width="24"
+          height="24"
+        />
+        Web Inspector</a
+      ><a href="https://github.com/piyush-gambhir/web-inspector#readme">Docs</a
+      ><a href="https://github.com/piyush-gambhir/web-inspector/issues"
+        >Issues</a
+      ><a href="brands/sources.md">Credits</a
+      ><a href="https://github.com/piyush-gambhir/web-inspector"
+        ><img
+          class="mark"
+          src="brands/github.png"
+          alt=""
+          width="24"
+          height="24"
+        />
+        GitHub</a
+      >
     </footer>
+    <dialog aria-label="Screenshot viewer">
+      <button aria-label="Close screenshot">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <div><img alt="" /></div>
+    </dialog>
+    <div class="toast" role="status"></div>
   </body>
 </html>
